@@ -1,0 +1,89 @@
+/* The card under «Поиск»'s library results: as wide as the search field and
+   centred under it. */
+.block {
+  max-width: var(--column-narrow);
+  margin: var(--section-gap) auto 0;
+}
+.looking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  font: var(--t-subhead);
+  color: var(--label-2);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+/* the picture beside the words; on a phone it takes the whole width above them */
+.head {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: start;
+  gap: var(--s-4);
+}
+.picture {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--fill-3);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about {
+  min-width: 0;
+}
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font: var(--t-title-3);
+  letter-spacing: var(--track-display);
+}
+.byline {
+  margin-top: var(--s-1);
+  overflow-wrap: anywhere;
+  font: var(--t-subhead);
+  color: var(--label-2);
+}
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+/* a state in words, and what may be done about it at the trailing edge */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.status {
+  font: var(--t-subhead);
+  font-variant-numeric: tabular-nums;
+  color: var(--label-2);
+}
+.action {
+  align-self: flex-end;
+}
+@media (max-width: 699px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the card's main action spans it, in a finger's reach */
+  .action {
+    align-self: stretch;
+  }
+  .line > .action {
+    flex: 1 0 100%;
+  }
+}

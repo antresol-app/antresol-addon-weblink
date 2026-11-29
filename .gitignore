@@ -1,0 +1,9 @@
+/build/
+/dist/
+/dist-local/
+/.antresol
+node_modules/
+/web/dist/
+# local work folders of tools
+/.*/
+!/.github/

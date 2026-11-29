@@ -1,0 +1,9 @@
+YTDLP_VERSION=2026.11.23
+DENO_VERSION=v2.9.8
+# <tool> <os>/<arch> <release asset> <sha256 of the asset>
+yt-dlp linux/amd64  yt-dlp_linux          249ddb058234276bc449b9cd9492aad9f133bda5923c61a9e39983ae114ef17d
+yt-dlp linux/arm64  yt-dlp_linux_aarch64  fb847a2e4a9ddc8cf5fcfb4bb7f42ba8969ecf72068def0278074f9d300bd13c
+yt-dlp darwin/arm64 yt-dlp_macos          57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb
+deno   linux/amd64  deno-x86_64-unknown-linux-gnu.zip   e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609
+deno   linux/arm64  deno-aarch64-unknown-linux-gnu.zip  d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905
+deno   darwin/arm64 deno-aarch64-apple-darwin.zip       9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e

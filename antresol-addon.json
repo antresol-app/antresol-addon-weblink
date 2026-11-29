@@ -1,0 +1,16 @@
+{
+  "id": "weblink",
+  "name": { "ru": "По ссылке", "en": "From a link" },
+  "description": {
+    "ru": "Сохраняет в медиатеку видео по ссылке, вставленной в поиск",
+    "en": "Saves a video to the library from a link pasted into Search"
+  },
+  "version": "0.1.0",
+  "author": "Antresol",
+  "homepage": "https://github.com/antresol-app/antresol-addon-weblink",
+  "contract": 1,
+  "minCore": "0.8.37",
+  "platforms": {},
+  "access": "adults",
+  "permissions": ["library.read", "library.write", "images", "events"]
+}

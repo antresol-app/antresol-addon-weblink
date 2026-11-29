@@ -1,0 +1,16 @@
+This archive carries two programs of other projects beside the addon, as those
+projects publish them. Their licence texts are the files beside this one.
+
+yt-dlp 2026.11.23 (bin/yt-dlp), the standalone executable
+  yt-dlp itself is under the Unlicense: yt-dlp-LICENSE.
+  The executable bundles components under their own licences, GPLv3+ code
+  among them, so that the combined work is under GPLv3+:
+  yt-dlp-THIRD_PARTY_LICENSES.txt, which also names where each component's
+  source is.
+  Release: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.11.23
+  Source:  https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.tar.gz
+
+Deno v2.9.8 (bin/deno)
+  MIT licence: deno-LICENSE.md.
+  Release: https://github.com/denoland/deno/releases/tag/v2.9.8
+  Source:  https://github.com/denoland/deno/releases/download/v2.9.8/deno_src.tar.gz

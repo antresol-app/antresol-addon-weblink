@@ -1,0 +1,46 @@
+/* The page in the app's column: its title and the downloads in groups (the
+   frame around it is the app's). */
+.page {
+  max-width: var(--column-max);
+  margin-inline: auto;
+}
+.title {
+  margin-bottom: var(--s-5);
+  font: var(--t-large-title);
+  letter-spacing: var(--track-tight);
+}
+.notice {
+  margin-bottom: var(--s-5);
+}
+.waiting {
+  display: flex;
+  justify-content: center;
+  padding: var(--s-12) 0;
+  color: var(--label-2);
+}
+/* the video's picture before its row's words */
+.picture {
+  width: calc(2 * var(--s-16));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--fill-3);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 699px) {
+  .picture {
+    width: calc(2 * var(--s-10));
+  }
+}
