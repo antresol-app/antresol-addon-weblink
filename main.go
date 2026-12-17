@@ -114,8 +114,13 @@ func (l *late) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		(*h).ServeHTTP(w, r)
 		return
 	}
+	// in the language of the profile that asks, else the server's
+	lang := l.locale
+	if u, ok := addonkit.UserFrom(r); ok && u.Lang != "" {
+		lang = u.Lang
+	}
 	text := "Расширение запускается"
-	if l.locale == "en" {
+	if lang == "en" {
 		text = "The addon is starting"
 	}
 	addonkit.WriteError(w, http.StatusServiceUnavailable, text)

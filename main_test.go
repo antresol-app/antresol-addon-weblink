@@ -174,6 +174,10 @@ func TestStartWaitsForOldInstance(t *testing.T) {
 	if status, body := i.get("/api/me"); status != 503 || body != `{"error":"The addon is starting"}` {
 		t.Errorf("the API answers %d %s", status, body)
 	}
+	// the profile's language wins over the server's (English here)
+	if status, body := i.ask(http.MethodGet, `{"id":1,"uid":"u1","name":"Anna","lang":"ru"}`, "/api/me", ""); status != 503 || body != `{"error":"Расширение запускается"}` {
+		t.Errorf("the API answers a Russian profile %d %s", status, body)
+	}
 	if b, err := os.ReadFile(i.data("queue.json")); err != nil || string(b) != "of the old instance" {
 		t.Errorf("queue.json holds %q, %v", b, err)
 	}
