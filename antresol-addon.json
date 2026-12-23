@@ -5,7 +5,7 @@
     "ru": "Сохраняет в медиатеку видео по ссылке, вставленной в поиск",
     "en": "Saves a video to the library from a link pasted into Search"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "Antresol",
   "homepage": "https://github.com/antresol-app/antresol-addon-weblink",
   "contract": 1,
