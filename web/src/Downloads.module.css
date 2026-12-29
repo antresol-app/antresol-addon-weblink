@@ -18,6 +18,30 @@
   padding: var(--s-12) 0;
   color: var(--label-2);
 }
+/* nothing yet: the card of the app's other downloads pages */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2h);
+  padding: calc(var(--s-12) + var(--s-2)) var(--s-4);
+  text-align: center;
+  color: var(--label-2);
+  border-radius: var(--r-sheet);
+  background: var(--fill-4);
+  border: 1px solid var(--glass-border);
+}
+.empty > svg {
+  color: var(--label-3);
+}
+.empty h2 {
+  font: var(--t-title-3);
+  color: var(--label);
+}
+.empty p {
+  max-width: 46ch;
+  text-wrap: balance;
+}
 /* the video's picture before its row's words */
 .picture {
   width: calc(2 * var(--s-16));

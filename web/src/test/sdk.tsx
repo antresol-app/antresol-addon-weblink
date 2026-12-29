@@ -132,6 +132,8 @@ export function clock(sec: number): string {
 
 type ButtonLook = { variant?: string; size?: string; icon?: string; loading?: boolean }
 
+export const Icon = ({ name }: { name: string }) => <svg data-icon={name} />
+
 export const ui = {
   Card: ({ as: Tag = 'div', padding: _, children, ...rest }: HTMLAttributes<HTMLElement> & { as?: 'div' | 'section'; padding?: string }) => (
     <Tag {...rest}>{children}</Tag>
@@ -174,13 +176,6 @@ export const ui = {
     <div role="alert">
       {title}
       <div>{children}</div>
-      {actions}
-    </div>
-  ),
-  EmptyState: ({ title, hint, actions }: { title: ReactNode; hint?: ReactNode; actions?: ReactNode }) => (
-    <div>
-      <h2>{title}</h2>
-      {hint && <p>{hint}</p>}
       {actions}
     </div>
   ),

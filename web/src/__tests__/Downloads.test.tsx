@@ -1,4 +1,5 @@
 // The addon's page «Загрузки по ссылке».
+import { readFileSync } from 'node:fs'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -75,6 +76,17 @@ describe('Downloads', () => {
     expect(screen.getByRole('heading', { name: 'Загрузки по ссылке', level: 1 })).toBeTruthy()
     expect(screen.getByText('Вставьте ссылку в «Поиск»')).toBeTruthy()
     expect(screen.queryByRole('heading', { level: 3 })).toBeNull()
+  })
+
+  // as the downloads pages beside it: a card with the page's glyph
+  it('shows the empty page as a card with the download glyph', async () => {
+    serve({ 'GET me': ALLOWED, 'GET jobs': list() })
+    page()
+    const card = (await screen.findByRole('heading', { name: 'Загрузок пока нет' })).parentElement!
+    expect(card.className).toBe('empty')
+    expect(card.querySelector('svg[data-icon="download"]')).toBeTruthy()
+    const css = readFileSync('src/Downloads.module.css', 'utf8')
+    expect(css).toMatch(/\.empty \{[^}]*border: 1px solid var\(--glass-border\)/)
   })
 
   it('groups what runs, what failed and what is done', async () => {

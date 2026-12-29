@@ -1,7 +1,7 @@
 // The addon's page «Загрузки по ссылке»: what runs, what failed and what is
 // done (a profile's own; an admin sees everybody's). The app draws the page's
 // frame.
-import { ui } from '@antresol/addon-sdk'
+import { Icon, ui } from '@antresol/addon-sdk'
 import { useState } from 'react'
 import { Navigate } from 'react-router'
 import { errorText, isActive, removeJob, retryJob } from './api'
@@ -72,7 +72,11 @@ function List() {
           </div>
         )
       ) : list.jobs.length === 0 ? (
-        <ui.EmptyState title={t('page.empty')} hint={t('page.emptyHint')} />
+        <div className={styles.empty}>
+          <Icon name="download" size={40} strokeWidth={1.4} />
+          <h2>{t('page.empty')}</h2>
+          <p>{t('page.emptyHint')}</p>
+        </div>
       ) : (
         GROUPS.map((group) => {
           const jobs = list.jobs.filter(group.holds)
