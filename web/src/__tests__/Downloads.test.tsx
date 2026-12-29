@@ -89,6 +89,14 @@ describe('Downloads', () => {
     expect(css).toMatch(/\.empty \{[^}]*border: 1px solid var\(--glass-border\)/)
   })
 
+  // as the pages beside it: a title on a desktop, the large title on a phone
+  it('has the page title of its sibling pages', () => {
+    const css = readFileSync('src/Downloads.module.css', 'utf8')
+    const [desktop = '', phone = ''] = css.split('@media (max-width: 699px)')
+    expect(desktop).toMatch(/\.title \{[^}]*font: var\(--t-title-1\);\s*letter-spacing: var\(--track-display\);/)
+    expect(phone).toMatch(/\.title \{\s*font: var\(--t-large-title\);\s*letter-spacing: var\(--track-tight\);/)
+  })
+
   it('groups what runs, what failed and what is done', async () => {
     serve({ 'GET me': ALLOWED, 'GET jobs': list(ready, broken, importing, queued, running) })
     page()

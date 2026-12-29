@@ -6,8 +6,14 @@
 }
 .title {
   margin-bottom: var(--s-5);
-  font: var(--t-large-title);
-  letter-spacing: var(--track-tight);
+  font: var(--t-title-1);
+  letter-spacing: var(--track-display);
+}
+@media (max-width: 699px) {
+  .title {
+    font: var(--t-large-title);
+    letter-spacing: var(--track-tight);
+  }
 }
 .notice {
   margin-bottom: var(--s-5);
