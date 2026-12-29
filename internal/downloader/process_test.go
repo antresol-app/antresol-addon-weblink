@@ -60,7 +60,7 @@ func wantGone(t *testing.T, pid int) {
 func TestChildEnv(t *testing.T) {
 	allowed := map[string]string{
 		"PATH": os.Getenv("PATH"), "HOME": "/home/x", "USER": "x", "LOGNAME": "x", "TZ": "UTC", "ZONEINFO": "/z",
-		"LANG": "ru_RU.UTF-8", "LANGUAGE": "ru", "LC_ALL": "C", "LC_CTYPE": "C", "SSL_CERT_FILE": "/c", "SSL_CERT_DIR": "/d",
+		"LANG": "ru_RU.UTF-8", "LANGUAGE": "ru", "LC_ALL": "C", "LC_CTYPE": "C", "LD_LIBRARY_PATH": "/l", "SSL_CERT_FILE": "/c", "SSL_CERT_DIR": "/d",
 		"HTTP_PROXY": "http://p", "HTTPS_PROXY": "http://p", "NO_PROXY": "a", "ALL_PROXY": "socks5://p",
 		"http_proxy": "http://q", "https_proxy": "http://q", "no_proxy": "b", "all_proxy": "socks5://q",
 	}
